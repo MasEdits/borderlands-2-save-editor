@@ -172,5 +172,5 @@ Personal and educational use — see [LICENSE](LICENSE) for the full notice.
 
 <div align="center">
 <br>
-<a href="https://github.com/KillianM00"><b>Built by Killian Miller</b></a>
+<a href="https://github.com/MasEdits"><b>Built by MasEdits</b></a>
 </div>

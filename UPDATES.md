@@ -64,8 +64,8 @@ The copy inside the zip is identical to this file. After an update, replace `ver
     },
     "zip": {
       "name": "Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip",
-      "size": 24787874,
-      "sha256": "A8389350277D0675656B0BA0CFC081A55C5BEF00DA8E7DE269348277B4BFA230",
+      "size": 24787865,
+      "sha256": "F6C384ACE4F3E78309F71A98E78FC8F8B2BE47C979CD8F28E4BC496EBD6518D7",
       "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip"
     },
     "manifest": {
