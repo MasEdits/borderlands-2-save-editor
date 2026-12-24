@@ -15,12 +15,12 @@ First beta release of the standalone Windows editor.
 - Missions, Fast Travel, challenges, vehicle skins, General/Raw save data and cross-save imports.
 - Xbox cloud saves through the signed-in Xbox app: pull cloud slots into the local library, replace an existing slot (backed up locally first) or create the next free slot.
 - Safety rails: game-running write lock, atomic local writes with rotating backups, timestamped cloud backups that are never overwritten.
-- Release metadata for the upcoming in-app auto-updater: `version.json` installed marker in the zip, `latest.json` update feed and `SHA256SUMS.txt`.
+- Release metadata for the upcoming in-app auto-updater: `version.json` installed marker to keep beside the exe, `latest.json` update feed and `SHA256SUMS.txt`.
 
 ### Downloads
 
-- `Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip` — full package (`BL2 Save Editor.exe`, `version.json`, `README.md`, `LICENSE`).
-- `Borderlands-2-Save-Editor-v1.0.0-beta-win64.exe` — same executable as a direct download.
+- `Borderlands-2-Save-Editor-v1.0.0-beta-win64.exe` — the standalone executable (no zip archive).
+- `version.json` — installed-version marker; keep it beside the exe.
 - `latest.json`, `SHA256SUMS.txt` — update feed and checksums.
 
 ### Notes
