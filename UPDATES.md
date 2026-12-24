@@ -27,7 +27,7 @@
   "channel": "beta",
   "prerelease": true,
   "published_at": "2026-12-24T20:12:40Z",
-  "repository": "https://github.com/KillianM00/borderlands-2-save-editor",
+  "repository": "https://github.com/MasEdits/borderlands-2-save-editor",
   "executable": "BL2 Save Editor.exe"
 }
 ```
@@ -45,8 +45,8 @@ The copy inside the zip is identical to this file. After an update, replace `ver
   "channel": "beta",
   "prerelease": true,
   "published_at": "2026-12-24T20:12:40Z",
-  "repository": "https://github.com/KillianM00/borderlands-2-save-editor",
-  "release_url": "https://github.com/KillianM00/borderlands-2-save-editor/releases/tag/v1.0.0-beta",
+  "repository": "https://github.com/MasEdits/borderlands-2-save-editor",
+  "release_url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/tag/v1.0.0-beta",
   "executable": "BL2 Save Editor.exe",
   "data_dir": "BL2SaveEditor_data",
   "package": [
@@ -60,21 +60,21 @@ The copy inside the zip is identical to this file. After an update, replace `ver
       "name": "Borderlands-2-Save-Editor-v1.0.0-beta-win64.exe",
       "size": 25026949,
       "sha256": "5EFDC79A6039F31787BC7645579D673A3AFBB73DE97BCD223DFAB3512C3DA23D",
-      "url": "https://github.com/KillianM00/borderlands-2-save-editor/releases/download/v1.0.0-beta/Borderlands-2-Save-Editor-v1.0.0-beta-win64.exe"
+      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/Borderlands-2-Save-Editor-v1.0.0-beta-win64.exe"
     },
     "zip": {
       "name": "Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip",
-      "size": 24787878,
-      "sha256": "AC196CB986CAA9BC7E05A466C1A126D08AED56279B6D1D0517B1C8DD2627EA75",
-      "url": "https://github.com/KillianM00/borderlands-2-save-editor/releases/download/v1.0.0-beta/Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip"
+      "size": 24787874,
+      "sha256": "A8389350277D0675656B0BA0CFC081A55C5BEF00DA8E7DE269348277B4BFA230",
+      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip"
     },
     "manifest": {
       "name": "latest.json",
-      "url": "https://github.com/KillianM00/borderlands-2-save-editor/releases/download/v1.0.0-beta/latest.json"
+      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/latest.json"
     },
     "checksums": {
       "name": "SHA256SUMS.txt",
-      "url": "https://github.com/KillianM00/borderlands-2-save-editor/releases/download/v1.0.0-beta/SHA256SUMS.txt"
+      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/SHA256SUMS.txt"
     }
   }
 }
@@ -84,8 +84,8 @@ The copy inside the zip is identical to this file. After an update, replace `ver
 
 Feed URLs:
 
-- `https://raw.githubusercontent.com/KillianM00/borderlands-2-save-editor/main/latest.json` — always the newest published release (keep `main`'s copy updated at release time).
-- `https://github.com/KillianM00/borderlands-2-save-editor/releases/download/v1.0.0-beta/latest.json` — immutable per-release copy.
+- `https://raw.githubusercontent.com/MasEdits/borderlands-2-save-editor/main/latest.json` — always the newest published release (keep `main`'s copy updated at release time).
+- `https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/latest.json` — immutable per-release copy.
 
 GitHub's `releases/latest` page and the API `/releases/latest` endpoint **ignore pre-releases**, so do not use them while the newest build is a beta. Use `latest.json` or the releases list API and filter by channel/tag instead.
 
@@ -102,7 +102,7 @@ Because the app is a PyInstaller one-file exe, the running process cannot overwr
 
 ## Private repo caveat
 
-`latest.json` and release assets on a **private** repository require authentication. An anonymous in-app updater cannot fetch them. Before shipping the updater, either make `KillianM00/borderlands-2-save-editor` public, or host `latest.json` and the exe asset at a public HTTPS URL. Do not embed a GitHub token in the client.
+`latest.json` and release assets on a **private** repository require authentication. An anonymous in-app updater cannot fetch them. Before shipping the updater, either make `MasEdits/borderlands-2-save-editor` public, or host `latest.json` and the exe asset at a public HTTPS URL. Do not embed a GitHub token in the client.
 
 ## Release checklist (each new version)
 

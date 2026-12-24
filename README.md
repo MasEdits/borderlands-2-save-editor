@@ -4,7 +4,7 @@
 
 <br>
 
-<a href="https://github.com/KillianM00/borderlands-2-save-editor/releases/tag/v1.0.0-beta"><img src="assets/images/badges/download-windows.svg" alt="Download for Windows" height="30"></a> <img src="assets/images/badges/version.svg" alt="Version 1.0.0 Beta, x64" height="30"> <img src="assets/images/badges/no-python.svg" alt="No Python required" height="30"> <a href="LICENSE"><img src="assets/images/badges/license.svg" alt="License: personal and educational use" height="30"></a>
+<a href="https://github.com/MasEdits/borderlands-2-save-editor/releases/tag/v1.0.0-beta"><img src="assets/images/badges/download-windows.svg" alt="Download for Windows" height="30"></a> <img src="assets/images/badges/version.svg" alt="Version 1.0.0 Beta, x64" height="30"> <img src="assets/images/badges/no-python.svg" alt="No Python required" height="30"> <a href="LICENSE"><img src="assets/images/badges/license.svg" alt="License: personal and educational use" height="30"></a>
 
 <br>
 <br>
@@ -13,7 +13,7 @@
 
 A standalone Windows editor for **Borderlands 2** saves and account profiles. Tune characters, skills, weapons and OP levels, import Gibbed codes, and manage Xbox cloud saves — with a local backup before every upload. **No Python required.**
 
-<a href="#features"><b>Features</b></a> &nbsp;·&nbsp; <a href="#screenshots"><b>Screenshots</b></a> &nbsp;·&nbsp; <a href="#install"><b>Install</b></a> &nbsp;·&nbsp; <a href="#automatic-updates"><b>Updates</b></a> &nbsp;·&nbsp; <a href="#requirements"><b>Requirements</b></a> &nbsp;·&nbsp; <a href="#faq"><b>FAQ</b></a> &nbsp;·&nbsp; <a href="https://github.com/KillianM00/borderlands-2-save-editor/releases/tag/v1.0.0-beta"><b>Download</b></a>
+<a href="#features"><b>Features</b></a> &nbsp;·&nbsp; <a href="#screenshots"><b>Screenshots</b></a> &nbsp;·&nbsp; <a href="#install"><b>Install</b></a> &nbsp;·&nbsp; <a href="#automatic-updates"><b>Updates</b></a> &nbsp;·&nbsp; <a href="#requirements"><b>Requirements</b></a> &nbsp;·&nbsp; <a href="#faq"><b>FAQ</b></a> &nbsp;·&nbsp; <a href="https://github.com/MasEdits/borderlands-2-save-editor/releases/tag/v1.0.0-beta"><b>Download</b></a>
 
 <br>
 
@@ -65,13 +65,13 @@ A standalone Windows editor for **Borderlands 2** saves and account profiles. Tu
 
 ## Install
 
-**[Download Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip](https://github.com/KillianM00/borderlands-2-save-editor/releases/download/v1.0.0-beta/Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip)** · ~24 MB · Windows 10/11 x64 · [All releases](https://github.com/KillianM00/borderlands-2-save-editor/releases)
+**[Download Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip](https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip)** · ~24 MB · Windows 10/11 x64 · [All releases](https://github.com/MasEdits/borderlands-2-save-editor/releases)
 
 1. **Extract the zip** to a writable folder, for example `Documents\BL2 Save Editor`.
 2. **Close Borderlands 2** before editing.
 3. **Double-click `BL2 Save Editor.exe`.** On first launch the editor opens its native desktop window, creates `BL2SaveEditor_data` beside the exe, and adds Desktop and Start Menu shortcuts automatically.
 
-The zip contains `BL2 Save Editor.exe`, `version.json`, `README.md` and `LICENSE`. A direct exe asset and checksums are attached to each release. Your local save library starts empty — import a local `.sav` file or pull a save from your Xbox cloud slots. Release notes and builds live on the [Releases page](https://github.com/KillianM00/borderlands-2-save-editor/releases).
+The zip contains `BL2 Save Editor.exe`, `version.json`, `README.md` and `LICENSE`. A direct exe asset and checksums are attached to each release. Your local save library starts empty — import a local `.sav` file or pull a save from your Xbox cloud slots. Release notes and builds live on the [Releases page](https://github.com/MasEdits/borderlands-2-save-editor/releases).
 
 ## Automatic updates
 
