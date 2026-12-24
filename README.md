@@ -4,7 +4,7 @@
 
 <br>
 
-<a href="https://github.com/KillianM00/borderlands-2-save-editor/releases/latest"><img src="assets/images/badges/download-windows.svg" alt="Download for Windows" height="30"></a> <img src="assets/images/badges/version.svg" alt="Version 1.0.0, x64" height="30"> <img src="assets/images/badges/no-python.svg" alt="No Python required" height="30"> <a href="LICENSE"><img src="assets/images/badges/license.svg" alt="License: personal and educational use" height="30"></a>
+<a href="https://github.com/KillianM00/borderlands-2-save-editor/releases/tag/v1.0.0-beta"><img src="assets/images/badges/download-windows.svg" alt="Download for Windows" height="30"></a> <img src="assets/images/badges/version.svg" alt="Version 1.0.0 Beta, x64" height="30"> <img src="assets/images/badges/no-python.svg" alt="No Python required" height="30"> <a href="LICENSE"><img src="assets/images/badges/license.svg" alt="License: personal and educational use" height="30"></a>
 
 <br>
 <br>
@@ -13,7 +13,11 @@
 
 A standalone Windows editor for **Borderlands 2** saves and account profiles. Tune characters, skills, weapons and OP levels, import Gibbed codes, and manage Xbox cloud saves — with a local backup before every upload. **No Python required.**
 
-<a href="#features"><b>Features</b></a> &nbsp;·&nbsp; <a href="#screenshots"><b>Screenshots</b></a> &nbsp;·&nbsp; <a href="#install"><b>Install</b></a> &nbsp;·&nbsp; <a href="#requirements"><b>Requirements</b></a> &nbsp;·&nbsp; <a href="#faq"><b>FAQ</b></a> &nbsp;·&nbsp; <a href="https://github.com/KillianM00/borderlands-2-save-editor/releases/latest"><b>Download</b></a>
+<a href="#features"><b>Features</b></a> &nbsp;·&nbsp; <a href="#screenshots"><b>Screenshots</b></a> &nbsp;·&nbsp; <a href="#install"><b>Install</b></a> &nbsp;·&nbsp; <a href="#automatic-updates"><b>Updates</b></a> &nbsp;·&nbsp; <a href="#requirements"><b>Requirements</b></a> &nbsp;·&nbsp; <a href="#faq"><b>FAQ</b></a> &nbsp;·&nbsp; <a href="https://github.com/KillianM00/borderlands-2-save-editor/releases/tag/v1.0.0-beta"><b>Download</b></a>
+
+<br>
+
+<sub>Current release: <b>v1.0.0-beta</b> (beta) · Windows 10/11 x64</sub>
 
 </div>
 
@@ -61,13 +65,23 @@ A standalone Windows editor for **Borderlands 2** saves and account profiles. Tu
 
 ## Install
 
-**[Download Borderlands-2-Save-Editor-v1.0.0-win64.zip](https://github.com/KillianM00/borderlands-2-save-editor/releases/download/v1.0.0/Borderlands-2-Save-Editor-v1.0.0-win64.zip)** · ~24 MB · Windows 10/11 x64
+**[Download Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip](https://github.com/KillianM00/borderlands-2-save-editor/releases/download/v1.0.0-beta/Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip)** · ~24 MB · Windows 10/11 x64 · [All releases](https://github.com/KillianM00/borderlands-2-save-editor/releases)
 
 1. **Extract the zip** to a writable folder, for example `Documents\BL2 Save Editor`.
 2. **Close Borderlands 2** before editing.
 3. **Double-click `BL2 Save Editor.exe`.** On first launch the editor opens its native desktop window, creates `BL2SaveEditor_data` beside the exe, and adds Desktop and Start Menu shortcuts automatically.
 
-Your local save library starts empty. Import a local `.sav` file or pull a save from your Xbox cloud slots. Release notes and builds live on the [Releases page](https://github.com/KillianM00/borderlands-2-save-editor/releases/latest).
+The zip contains `BL2 Save Editor.exe`, `version.json`, `README.md` and `LICENSE`. A direct exe asset and checksums are attached to each release. Your local save library starts empty — import a local `.sav` file or pull a save from your Xbox cloud slots. Release notes and builds live on the [Releases page](https://github.com/KillianM00/borderlands-2-save-editor/releases).
+
+## Automatic updates
+
+**`v1.0.0-beta` is the update baseline for the next version.**
+
+- The zip ships **`version.json`** beside the exe, so future builds can detect the installed version (`1.0.0-beta`) directly.
+- Every release publishes **`latest.json`** and **`SHA256SUMS.txt`** with download URLs, file sizes and SHA-256 hashes.
+- The next release adds the in-app auto-updater. When a newer version is published, it will compare its local `version.json` with the release feed, verify the downloaded exe by SHA-256, replace `BL2 Save Editor.exe` and `version.json`, and leave `BL2SaveEditor_data` (saves and backups) untouched.
+
+This beta does not update itself yet — grab newer releases manually until the updater ships. Feed schema, version ordering and the updater flow are documented in [`UPDATES.md`](UPDATES.md).
 
 ## Requirements
 
@@ -93,17 +107,24 @@ BL2SaveEditor_data\
 - **Local-only by design.** The editor serves its interface at `127.0.0.1` and sends no telemetry. Cloud reads and uploads go directly from your PC to Xbox Live using the account signed into your Xbox app.
 - **Backups first.** Replacing an existing cloud save always creates a local backup first, and backups are never overwritten. Creating a new slot leaves existing cloud saves untouched.
 - **Game-running guard.** The editor refuses to write while Borderlands 2 is open.
-- **Clean downloads.** Public builds contain no personal saves, profiles, account IDs or machine-specific paths.
+- **Clean downloads.** Release packages contain no personal saves, profiles, account IDs or machine-specific paths.
 
 > [!WARNING]
-> The executable is currently **unsigned**, so Windows SmartScreen may ask for confirmation on first launch. Choose **More info → Run anyway** only if you downloaded it from the official Releases page. Save editing can corrupt progress if used carelessly — keep your own backup of important saves and use at your own risk.
+> This beta executable is **unsigned**, so Windows SmartScreen may ask for confirmation on first launch. Choose **More info → Run anyway** only if you downloaded it from the official Releases page. Save editing can corrupt progress if used carelessly — keep your own backup of important saves and use at your own risk.
 
 ## FAQ
 
 <details>
 <summary><b>Is it really just one executable?</b></summary>
 
-The download is a ready-to-use folder (zipped) containing `BL2 Save Editor.exe`, `README.md` and `LICENSE`. Everything the editor needs is packed inside the exe. On first launch it creates `BL2SaveEditor_data` beside it for saves, backups and logs. If the Edge WebView2 Runtime is missing, the editor tells you and it can be installed free from Microsoft.
+The download is a ready-to-use folder (zipped) containing `BL2 Save Editor.exe`, `version.json`, `README.md` and `LICENSE`. Everything the editor needs is packed inside the exe. On first launch it creates `BL2SaveEditor_data` beside it for saves, backups and logs. If the Edge WebView2 Runtime is missing, the editor tells you and it can be installed free from Microsoft.
+
+</details>
+
+<details>
+<summary><b>How do updates work?</b></summary>
+
+`v1.0.0-beta` is the update baseline: its zip includes `version.json` beside the exe, and every release ships `latest.json` with the new version, download URL and SHA-256. The next release adds in-app auto-update, which will detect the installed version, verify the downloaded exe against `latest.json`, replace the exe and `version.json`, and keep `BL2SaveEditor_data` untouched. Until then, download newer releases manually.
 
 </details>
 
@@ -131,7 +152,7 @@ The existing cloud save is backed up locally first, then replaced. Backups live 
 <details>
 <summary><b>Is my data private?</b></summary>
 
-Yes. The editor serves its interface locally on `127.0.0.1` and has no telemetry. Cloud reads and uploads go directly from your PC to Xbox Live using the account signed into your Xbox app. The public download contains no personal saves, profile, account IDs or machine-specific paths.
+Yes. The editor serves its interface locally on `127.0.0.1` and has no telemetry. Cloud reads and uploads go directly from your PC to Xbox Live using the account signed into your Xbox app. Release packages contain no personal saves, profile, account IDs or machine-specific paths.
 
 </details>
 
