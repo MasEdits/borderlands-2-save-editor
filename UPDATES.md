@@ -98,9 +98,14 @@ GitHub's `releases/latest` page and the API `/releases/latest` endpoint **ignore
 
 Because the app is a PyInstaller one-file exe, the running process cannot overwrite itself in place; use a small helper/relauncher script or `cmd /c` after the editor exits (wait for the process, swap the file, start the new exe, delete `.old` on success).
 
-## Private repo caveat
+## Public repo access
 
-`latest.json` and release assets on a **private** repository require authentication. An anonymous in-app updater cannot fetch them. Before shipping the updater, either make `MasEdits/borderlands-2-save-editor` public, or host `latest.json` and the exe asset at a public HTTPS URL. Do not embed a GitHub token in the client.
+`MasEdits/borderlands-2-save-editor` is **public**, so the updater needs no token to reach the feed or assets:
+
+- Feed: `https://raw.githubusercontent.com/MasEdits/borderlands-2-save-editor/main/latest.json` (or the release asset URL).
+- Assets: `assets.exe.url`, `assets.marker.url`, `assets.manifest.url` and `assets.checksums.url` all resolve anonymously (verified with a plain HTTPS request).
+
+If the repository is ever made private again, anonymous update checks will fail (GitHub returns 404/401 without auth) — make it public again or host `latest.json` and the exe at a public HTTPS URL. Do not embed a GitHub token in the client.
 
 ## Release checklist (each new version)
 
