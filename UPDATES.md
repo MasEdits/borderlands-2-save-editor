@@ -10,11 +10,13 @@
 
 ## Files
 
+Releases publish four flat assets — no zip archive: the versioned exe, `version.json`, `latest.json` and `SHA256SUMS.txt`.
+
 | File | Where | Purpose |
 | --- | --- | --- |
-| `version.json` | Repo root, inside the release zip beside `BL2 Save Editor.exe`, release asset | Installed-version marker. The updater reads `version` from the copy beside the exe. |
+| `version.json` | Repo root and release asset | Installed-version marker. Keep it beside `BL2 Save Editor.exe`; the updater reads `version` from the copy beside the exe. |
 | `latest.json` | Repo root and release asset | Machine-readable update feed for the newest release. |
-| `SHA256SUMS.txt` | Release asset | SHA-256 checksums for the zip, exe and manifests. |
+| `SHA256SUMS.txt` | Release asset | SHA-256 checksums for the exe, `latest.json` and `version.json`. |
 
 ### Installed marker — `version.json`
 
@@ -32,7 +34,7 @@
 }
 ```
 
-The copy inside the zip is identical to this file. After an update, replace `version.json` beside the exe with the new release's copy.
+The release asset is identical to this file. Keep it beside the exe; after an update, replace `version.json` beside the exe with the new release's copy (available at `assets.marker.url`).
 
 ### Update feed — `latest.json`
 
@@ -51,9 +53,7 @@ The copy inside the zip is identical to this file. After an update, replace `ver
   "data_dir": "BL2SaveEditor_data",
   "package": [
     "BL2 Save Editor.exe",
-    "version.json",
-    "README.md",
-    "LICENSE"
+    "version.json"
   ],
   "assets": {
     "exe": {
@@ -62,11 +62,9 @@ The copy inside the zip is identical to this file. After an update, replace `ver
       "sha256": "5EFDC79A6039F31787BC7645579D673A3AFBB73DE97BCD223DFAB3512C3DA23D",
       "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/Borderlands-2-Save-Editor-v1.0.0-beta-win64.exe"
     },
-    "zip": {
-      "name": "Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip",
-      "size": 24787865,
-      "sha256": "F6C384ACE4F3E78309F71A98E78FC8F8B2BE47C979CD8F28E4BC496EBD6518D7",
-      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip"
+    "marker": {
+      "name": "version.json",
+      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/version.json"
     },
     "manifest": {
       "name": "latest.json",
@@ -80,7 +78,7 @@ The copy inside the zip is identical to this file. After an update, replace `ver
 }
 ```
 
-`latest.json` is the canonically formatted copy committed at the repo root.
+`latest.json` is the canonically formatted copy committed at the repo root. There is no `assets.zip` entry: releases ship the exe directly, not as an archive.
 
 Feed URLs:
 
@@ -91,11 +89,11 @@ GitHub's `releases/latest` page and the API `/releases/latest` endpoint **ignore
 
 ## How the next version detects and updates
 
-1. **Installed version** — read `version.json` next to `BL2 Save Editor.exe` (`Path(sys.executable).with_name("version.json")` when frozen). If the file is missing, treat the install as `0.0.0` and fall back to the release tag that was installed. The current exe has no Windows `FileVersion` resource, so `version.json` is authoritative; embed `FileVersion`/`ProductVersion` in later builds as a secondary signal if useful.
+1. **Installed version** — read `version.json` next to the running exe (`Path(sys.executable).with_name("version.json")` when frozen; normally `BL2 Save Editor.exe`). If the file is missing, treat the install as `0.0.0` and fall back to the release tag that was installed. The current exe has no Windows `FileVersion` resource, so `version.json` is authoritative; embed `FileVersion`/`ProductVersion` in later builds as a secondary signal if useful.
 2. **Check** — fetch `latest.json` over HTTPS with a short timeout (for example 5 s), on a background thread at startup and from a manual **Check for updates** action. Never block editor startup on the network.
 3. **Compare** — parse SemVer: split `-beta`, compare the numeric triple first, a stable version beats the same number with `-beta`, and a missing pre-release is lower than any pre-release. Offer an update when `remote.version` is newer than the local version (and allow re-installing the same version if desired).
-4. **Download** — download `assets.exe.url` to a temp file under `%TEMP%`, then verify byte size and SHA-256 against `assets.exe.size` / `assets.exe.sha256`. Abort on mismatch and delete the temp file. `assets.zip.url` is for fresh installs; `assets.checksums.url` is for manual verification.
-5. **Apply** — close the editor window, replace `BL2 Save Editor.exe` (rename the running exe to `BL2 Save Editor.exe.old`, move the verified exe into place, then relaunch), and replace `version.json` beside it with the new release's marker. Never touch `BL2SaveEditor_data\` (saves, cloud backups, slot names, log) — it belongs to the user. Log failures to `editor.log`.
+4. **Download** — download `assets.exe.url` to a temp file under `%TEMP%`, then verify byte size and SHA-256 against `assets.exe.size` / `assets.exe.sha256`. Abort on mismatch and delete the temp file. `assets.marker.url` fetches the new `version.json`; `assets.checksums.url` is for manual verification.
+5. **Apply** — close the editor window, replace the installed exe (`Path(sys.executable)`, normally `BL2 Save Editor.exe`; rename the running exe to `BL2 Save Editor.exe.old`, move the verified exe into place, then relaunch), and replace `version.json` beside it with the new release's copy. Never touch `BL2SaveEditor_data\` (saves, cloud backups, slot names, log) — it belongs to the user. Log failures to `editor.log`.
 6. **Rollback** — if relaunch fails, restore `BL2 Save Editor.exe.old` and the previous `version.json`.
 
 Because the app is a PyInstaller one-file exe, the running process cannot overwrite itself in place; use a small helper/relauncher script or `cmd /c` after the editor exits (wait for the process, swap the file, start the new exe, delete `.old` on success).
@@ -107,9 +105,9 @@ Because the app is a PyInstaller one-file exe, the running process cannot overwr
 ## Release checklist (each new version)
 
 1. Bump `version.json` (`version`, `tag`, `published_at`, `channel`, `prerelease`).
-2. Build the zip with `BL2 Save Editor.exe`, `version.json`, `README.md`, `LICENSE` at the zip root.
-3. Copy the exe to `Borderlands-2-Save-Editor-v<version>-win64.exe`; generate `SHA256SUMS.txt`.
+2. Copy the exe to `Borderlands-2-Save-Editor-v<version>-win64.exe` — publish the exe directly; no zip.
+3. Generate `SHA256SUMS.txt` covering the exe, `latest.json` and `version.json`.
 4. Write `latest.json` with the new tag, hashes, sizes and URLs; update README badges/download links and `CHANGELOG.md`.
 5. Commit, tag `v<version>`, push `main` and the tag.
-6. Create the GitHub release (`--prerelease` for beta) and upload the zip, exe, `latest.json` and `SHA256SUMS.txt`.
+6. Create the GitHub release (`--prerelease` for beta) and upload the exe, `version.json`, `latest.json` and `SHA256SUMS.txt`.
 7. Test from an installed previous version: the app detects the newer version, SHA-256 matches, the exe and `version.json` are replaced, and saves survive.

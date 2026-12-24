@@ -12,9 +12,7 @@
   "data_dir": "BL2SaveEditor_data",
   "package": [
     "BL2 Save Editor.exe",
-    "version.json",
-    "README.md",
-    "LICENSE"
+    "version.json"
   ],
   "assets": {
     "exe": {
@@ -23,11 +21,9 @@
       "sha256": "5EFDC79A6039F31787BC7645579D673A3AFBB73DE97BCD223DFAB3512C3DA23D",
       "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/Borderlands-2-Save-Editor-v1.0.0-beta-win64.exe"
     },
-    "zip": {
-      "name": "Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip",
-      "size": 24787865,
-      "sha256": "F6C384ACE4F3E78309F71A98E78FC8F8B2BE47C979CD8F28E4BC496EBD6518D7",
-      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip"
+    "marker": {
+      "name": "version.json",
+      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/version.json"
     },
     "manifest": {
       "name": "latest.json",

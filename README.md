@@ -65,19 +65,20 @@ A standalone Windows editor for **Borderlands 2** saves and account profiles. Tu
 
 ## Install
 
-**[Download Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip](https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/Borderlands-2-Save-Editor-v1.0.0-beta-win64.zip)** · ~24 MB · Windows 10/11 x64 · [All releases](https://github.com/MasEdits/borderlands-2-save-editor/releases)
+**[Download Borderlands-2-Save-Editor-v1.0.0-beta-win64.exe](https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/Borderlands-2-Save-Editor-v1.0.0-beta-win64.exe)** · ~24 MB · Windows 10/11 x64 · [All releases](https://github.com/MasEdits/borderlands-2-save-editor/releases)
 
-1. **Extract the zip** to a writable folder, for example `Documents\BL2 Save Editor`.
-2. **Close Borderlands 2** before editing.
-3. **Double-click `BL2 Save Editor.exe`.** On first launch the editor opens its native desktop window, creates `BL2SaveEditor_data` beside the exe, and adds Desktop and Start Menu shortcuts automatically.
+1. **Save the exe** to a writable folder, for example `Documents\BL2 Save Editor` — rename it to `BL2 Save Editor.exe` if you like.
+2. **Save [`version.json`](https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/version.json) in the same folder.** It records the installed version (`1.0.0-beta`) so the upcoming auto-updater can detect it. `SHA256SUMS.txt` on the release page lists the SHA-256 checksums.
+3. **Close Borderlands 2** before editing.
+4. **Double-click the exe.** On first launch the editor opens its native desktop window, creates `BL2SaveEditor_data` beside the exe, and adds Desktop and Start Menu shortcuts automatically.
 
-The zip contains `BL2 Save Editor.exe`, `version.json`, `README.md` and `LICENSE`. A direct exe asset and checksums are attached to each release. Your local save library starts empty — import a local `.sav` file or pull a save from your Xbox cloud slots. Release notes and builds live on the [Releases page](https://github.com/MasEdits/borderlands-2-save-editor/releases).
+Your local save library starts empty — import a local `.sav` file or pull a save from your Xbox cloud slots. Release notes and builds live on the [Releases page](https://github.com/MasEdits/borderlands-2-save-editor/releases).
 
 ## Automatic updates
 
 **`v1.0.0-beta` is the update baseline for the next version.**
 
-- The zip ships **`version.json`** beside the exe, so future builds can detect the installed version (`1.0.0-beta`) directly.
+- The release includes **`version.json`** — keep it beside the exe, so future builds can detect the installed version (`1.0.0-beta`) directly.
 - Every release publishes **`latest.json`** and **`SHA256SUMS.txt`** with download URLs, file sizes and SHA-256 hashes.
 - The next release adds the in-app auto-updater. When a newer version is published, it will compare its local `version.json` with the release feed, verify the downloaded exe by SHA-256, replace `BL2 Save Editor.exe` and `version.json`, and leave `BL2SaveEditor_data` (saves and backups) untouched.
 
@@ -107,7 +108,7 @@ BL2SaveEditor_data\
 - **Local-only by design.** The editor serves its interface at `127.0.0.1` and sends no telemetry. Cloud reads and uploads go directly from your PC to Xbox Live using the account signed into your Xbox app.
 - **Backups first.** Replacing an existing cloud save always creates a local backup first, and backups are never overwritten. Creating a new slot leaves existing cloud saves untouched.
 - **Game-running guard.** The editor refuses to write while Borderlands 2 is open.
-- **Clean downloads.** Release packages contain no personal saves, profiles, account IDs or machine-specific paths.
+- **Clean downloads.** Release downloads contain no personal saves, profiles, account IDs or machine-specific paths.
 
 > [!WARNING]
 > This beta executable is **unsigned**, so Windows SmartScreen may ask for confirmation on first launch. Choose **More info → Run anyway** only if you downloaded it from the official Releases page. Save editing can corrupt progress if used carelessly — keep your own backup of important saves and use at your own risk.
@@ -117,14 +118,14 @@ BL2SaveEditor_data\
 <details>
 <summary><b>Is it really just one executable?</b></summary>
 
-The download is a ready-to-use folder (zipped) containing `BL2 Save Editor.exe`, `version.json`, `README.md` and `LICENSE`. Everything the editor needs is packed inside the exe. On first launch it creates `BL2SaveEditor_data` beside it for saves, backups and logs. If the Edge WebView2 Runtime is missing, the editor tells you and it can be installed free from Microsoft.
+The download is `Borderlands-2-Save-Editor-v1.0.0-beta-win64.exe` plus a small `version.json` to keep beside it. Everything the editor needs is packed inside the exe. On first launch it creates `BL2SaveEditor_data` beside it for saves, backups and logs. If the Edge WebView2 Runtime is missing, the editor tells you and it can be installed free from Microsoft.
 
 </details>
 
 <details>
 <summary><b>How do updates work?</b></summary>
 
-`v1.0.0-beta` is the update baseline: its zip includes `version.json` beside the exe, and every release ships `latest.json` with the new version, download URL and SHA-256. The next release adds in-app auto-update, which will detect the installed version, verify the downloaded exe against `latest.json`, replace the exe and `version.json`, and keep `BL2SaveEditor_data` untouched. Until then, download newer releases manually.
+`v1.0.0-beta` is the update baseline: keep `version.json` beside the exe, and every release ships `latest.json` with the new version, download URL and SHA-256. The next release adds in-app auto-update, which will detect the installed version, verify the downloaded exe against `latest.json`, replace the exe and `version.json`, and keep `BL2SaveEditor_data` untouched. Until then, download newer releases manually.
 
 </details>
 
