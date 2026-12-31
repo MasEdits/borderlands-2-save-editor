@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "name": "Borderlands 2 Save Editor",
-  "version": "1.0.0-beta",
-  "tag": "v1.0.0-beta",
+  "version": "1.0.1-beta",
+  "tag": "v1.0.1-beta",
   "channel": "beta",
   "prerelease": true,
-  "published_at": "2026-12-24T20:12:40Z",
+  "published_at": "2026-12-31T19:55:00Z",
   "repository": "https://github.com/MasEdits/borderlands-2-save-editor",
   "executable": "BL2 Save Editor.exe"
 }

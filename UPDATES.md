@@ -1,12 +1,12 @@
 # Update feed & auto-update notes
 
-**Status:** `v1.0.0-beta` is the update baseline. It does **not** ship an in-app updater yet — the next release adds the updater, which will detect the installed `1.0.0-beta` and update it in place.
+**Status:** `v1.0.1-beta` is the current release in the feed (the bug-fix build for `v1.0.0-beta`). `v1.0.0-beta` is the update baseline. Neither beta ships an in-app updater yet — a later release adds the updater, which will detect the installed marker and update it in place.
 
 ## Version scheme
 
 - Versions use `MAJOR.MINOR.PATCH` with an optional prerelease suffix: `1.0.0-beta` < `1.0.0` < `1.0.1-beta` < `1.0.1`.
-- Git tags are `v` + version (`v1.0.0-beta`). Beta builds are published as GitHub **pre-releases**.
-- `channel` (`beta` / `stable`) and `prerelease` in the manifests mirror the release. While the installed build is `1.0.0-beta`, the updater should accept both beta and stable builds newer than itself.
+- Git tags are `v` + version (`v1.0.1-beta`, `v1.0.0-beta`). Beta builds are published as GitHub **pre-releases**.
+- `channel` (`beta` / `stable`) and `prerelease` in the manifests mirror the release. While the installed build is a beta (e.g. `1.0.0-beta` or `1.0.1-beta`), the updater should accept both beta and stable builds newer than itself.
 
 ## Files
 
@@ -24,11 +24,11 @@ Releases publish four flat assets — no zip archive: the versioned exe, `versio
 {
   "schema": 1,
   "name": "Borderlands 2 Save Editor",
-  "version": "1.0.0-beta",
-  "tag": "v1.0.0-beta",
+  "version": "1.0.1-beta",
+  "tag": "v1.0.1-beta",
   "channel": "beta",
   "prerelease": true,
-  "published_at": "2026-12-24T20:12:40Z",
+  "published_at": "2026-12-31T19:55:00Z",
   "repository": "https://github.com/MasEdits/borderlands-2-save-editor",
   "executable": "BL2 Save Editor.exe"
 }
@@ -42,13 +42,13 @@ The release asset is identical to this file. Keep it beside the exe; after an up
 {
   "schema": 1,
   "name": "Borderlands 2 Save Editor",
-  "version": "1.0.0-beta",
-  "tag": "v1.0.0-beta",
+  "version": "1.0.1-beta",
+  "tag": "v1.0.1-beta",
   "channel": "beta",
   "prerelease": true,
-  "published_at": "2026-12-24T20:12:40Z",
+  "published_at": "2026-12-31T19:55:00Z",
   "repository": "https://github.com/MasEdits/borderlands-2-save-editor",
-  "release_url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/tag/v1.0.0-beta",
+  "release_url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/tag/v1.0.1-beta",
   "executable": "BL2 Save Editor.exe",
   "data_dir": "BL2SaveEditor_data",
   "package": [
@@ -57,22 +57,22 @@ The release asset is identical to this file. Keep it beside the exe; after an up
   ],
   "assets": {
     "exe": {
-      "name": "Borderlands-2-Save-Editor-v1.0.0-beta-win64.exe",
-      "size": 25026949,
-      "sha256": "5EFDC79A6039F31787BC7645579D673A3AFBB73DE97BCD223DFAB3512C3DA23D",
-      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/Borderlands-2-Save-Editor-v1.0.0-beta-win64.exe"
+      "name": "Borderlands-2-Save-Editor-v1.0.1-beta-win64.exe",
+      "size": 25060064,
+      "sha256": "4C9FBE499F5A76442CBE227124E4D417091B5A5067ECB2F13B8A4AF86AE1F097",
+      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.1-beta/Borderlands-2-Save-Editor-v1.0.1-beta-win64.exe"
     },
     "marker": {
       "name": "version.json",
-      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/version.json"
+      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.1-beta/version.json"
     },
     "manifest": {
       "name": "latest.json",
-      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/latest.json"
+      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.1-beta/latest.json"
     },
     "checksums": {
       "name": "SHA256SUMS.txt",
-      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/SHA256SUMS.txt"
+      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.1-beta/SHA256SUMS.txt"
     }
   }
 }
@@ -82,8 +82,9 @@ The release asset is identical to this file. Keep it beside the exe; after an up
 
 Feed URLs:
 
-- `https://raw.githubusercontent.com/MasEdits/borderlands-2-save-editor/main/latest.json` — always the newest published release (keep `main`'s copy updated at release time).
-- `https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/latest.json` — immutable per-release copy.
+- `https://raw.githubusercontent.com/MasEdits/borderlands-2-save-editor/main/latest.json` — always the newest published release (keep `main`'s copy updated at release time; currently `v1.0.1-beta`).
+- `https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.1-beta/latest.json` — immutable per-release copy for the current release.
+- `https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/latest.json` — archived baseline feed for `v1.0.0-beta`.
 
 GitHub's `releases/latest` page and the API `/releases/latest` endpoint **ignore pre-releases**, so do not use them while the newest build is a beta. Use `latest.json` or the releases list API and filter by channel/tag instead.
 

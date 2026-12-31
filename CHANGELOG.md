@@ -1,5 +1,25 @@
 # Changelog
 
+## v1.0.1-beta — 2026-12-31
+
+Maintenance beta fixing two tester-reported issues.
+
+### Fixed
+
+- **Weapon and item rarity colors.** Rarity is now resolved from the full balance chain plus the item's parts, covering base-grade inheritance, Alien barrels, E-Tech, Seraph, Pearlescent, Effervescent and named Legendary overrides (Norfleet, Longbow). Blue uniques such as Grog Nozzle, Sand Hawk, Pimpernel, Lady Fist, Hydra, Twister and The Hive no longer show the wrong tier; World Burn and Mouthwash show Effervescent pink, Sawbar and Bekah show Pearlescent cyan, and PRAZMA CANON and other E-Tech weapons show E-Tech magenta.
+- **Add Weapon / Add Item database pickers.** All rows (4,345 weapons / 1,265 items) were recalculated with the same rarity resolver. The rarity filter now lists Common, Uncommon, Rare, Very Rare, E-Tech, Legendary, Pearlescent, Seraph and Effervescent (plus Misc for items), with matching badges and colors; the misleading Unique option was removed.
+- **Eridium modifier.** Edits are clamped to the in-game cap of 500 (stored as the 99 base plus overflow in expansion savedata) and the Eridium field shows a 500 maximum with a tooltip. Existing saves holding more than 500 Eridium still load as-is and are preserved on unrelated edits.
+
+### Changed
+
+- `version.json`, `latest.json` and `SHA256SUMS.txt` now point at `v1.0.1-beta`; `v1.0.0-beta` remains the update baseline. This beta still updates manually — the in-app auto-updater ships in a later build.
+
+### Downloads
+
+- `Borderlands-2-Save-Editor-v1.0.1-beta-win64.exe` — the standalone executable (no zip archive).
+- `version.json` — installed-version marker; keep it beside the exe.
+- `latest.json`, `SHA256SUMS.txt` — update feed and checksums.
+
 ## v1.0.0-beta — 2026-12-24
 
 First beta release of the standalone Windows editor.

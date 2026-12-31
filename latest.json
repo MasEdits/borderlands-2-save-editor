@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "Borderlands 2 Save Editor",
-  "version": "1.0.0-beta",
-  "tag": "v1.0.0-beta",
+  "version": "1.0.1-beta",
+  "tag": "v1.0.1-beta",
   "channel": "beta",
   "prerelease": true,
-  "published_at": "2026-12-24T20:12:40Z",
+  "published_at": "2026-12-31T19:55:00Z",
   "repository": "https://github.com/MasEdits/borderlands-2-save-editor",
-  "release_url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/tag/v1.0.0-beta",
+  "release_url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/tag/v1.0.1-beta",
   "executable": "BL2 Save Editor.exe",
   "data_dir": "BL2SaveEditor_data",
   "package": [
@@ -16,22 +16,22 @@
   ],
   "assets": {
     "exe": {
-      "name": "Borderlands-2-Save-Editor-v1.0.0-beta-win64.exe",
-      "size": 25026949,
-      "sha256": "5EFDC79A6039F31787BC7645579D673A3AFBB73DE97BCD223DFAB3512C3DA23D",
-      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/Borderlands-2-Save-Editor-v1.0.0-beta-win64.exe"
+      "name": "Borderlands-2-Save-Editor-v1.0.1-beta-win64.exe",
+      "size": 25060064,
+      "sha256": "4C9FBE499F5A76442CBE227124E4D417091B5A5067ECB2F13B8A4AF86AE1F097",
+      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.1-beta/Borderlands-2-Save-Editor-v1.0.1-beta-win64.exe"
     },
     "marker": {
       "name": "version.json",
-      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/version.json"
+      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.1-beta/version.json"
     },
     "manifest": {
       "name": "latest.json",
-      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/latest.json"
+      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.1-beta/latest.json"
     },
     "checksums": {
       "name": "SHA256SUMS.txt",
-      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.0-beta/SHA256SUMS.txt"
+      "url": "https://github.com/MasEdits/borderlands-2-save-editor/releases/download/v1.0.1-beta/SHA256SUMS.txt"
     }
   }
 }
