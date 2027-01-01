@@ -1,5 +1,33 @@
 # Changelog
 
+## v1.0.2-beta — 2027-01-01
+
+Feature beta adding built-in 3D previews plus viewer stability fixes on top of v1.0.1-beta.
+
+### Added
+
+- **3D equipment previews.** The Equipment tab now renders a rotatable 3D viewport: your Vault Hunter appears by default, and clicking an equipped weapon, shield, grenade mod, class mod or relic switches the viewport to that item. The ‹ › arrows cycle through equipped gear and **Back to Character** returns to the avatar.
+- **3D inventory preview cards.** Clicking an inventory or bank item opens a 3D preview card next to its stats, driven by the item's category, manufacturer, rarity, element and parts.
+- **Stylized in-app models.** The preview models are generated procedurally inside the editor (built in, no downloads, no extracted game assets); rarity, element and manufacturer accents follow the editor's rarity colors.
+
+### Fixed
+
+- **Stale 3D model loads.** Rapidly switching items, or closing and reopening a preview, could let an older model load finish late and replace the current one; superseded loads are now discarded and their GPU resources disposed.
+- **Preview startup timing.** Choosing another item or closing the preview while it was still starting could leave an orphaned preview viewer behind; the pending initialization is now cancelled.
+- **Class Mod previews** now render reliably even when the preview is opened without a character-class context.
+- **Sidebar save previews** (class, level, name) now refresh after edits — changing a character and reloading the list shows the updated info instead of the stale cached preview.
+- Includes all v1.0.1-beta fixes (rarity colors across the full balance chain, recalculated Add Weapon / Add Item pickers, Eridium clamped to 500).
+
+### Changed
+
+- `version.json`, `latest.json` and `SHA256SUMS.txt` now point at `v1.0.2-beta`; `v1.0.0-beta` remains the update baseline. This beta still updates manually — the in-app auto-updater ships in a later build.
+
+### Downloads
+
+- `Borderlands-2-Save-Editor-v1.0.2-beta-win64.exe` — the standalone executable (no zip archive).
+- `version.json` — installed-version marker; keep it beside the exe.
+- `latest.json`, `SHA256SUMS.txt` — update feed and checksums.
+
 ## v1.0.1-beta — 2026-12-31
 
 Maintenance beta fixing two tester-reported issues.
